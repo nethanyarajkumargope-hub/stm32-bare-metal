@@ -1,0 +1,43 @@
+POINTER CONCEPTS IMPORTANT:
+
+1.) Always POINTER CAN ONLY POINTS TO A MEMORY THAT IS ALLOCATED 
+Eg:-
+int * x  = 10 ; // WRONG
+int x = 10 ; -> int *p = &x; //CORRECT
+
+2.) WE CANNOT DEREFERNCE A VOID POINTER , NEED TO USE A TYPECASTING 
+Eg:-
+int x = 10 ;
+void * v = &x; 
+printf("%d",*v) ; //WRONG
+printf("%d",*(int *)v) ;// CORRECT
+
+3.)HOW TO USE CONST term in C programming ?? 
+
+a)NEED TO FIX THE ADDRESS 
+Sol:- 
+int * const p = &x ;
+
+b) NEED TO FIX THE VALUE 
+Sol:- 
+const int * p = &x ; 
+
+4.)HOW TO PRINT AN ADDRESS of a  POINTER
+Sol:- 
+printf("%p\n", (void *)p);
+
+5.) HOW TO ACCESS EACH BYTE IN C PROGRAMMING 
+Sol:- 
+int x = 0x25;                  // 0010 0101
+    uint8_t *p = (uint8_t *)&x;
+
+    for (size_t i = 0; i < sizeof x; i++)// finds number of bytes 
+        printf("%02x ", *(p + i));
+
+6.)NEVER LEAVE A POINTER UNINITIALIZED 
+Sol:- 
+int *p = NULL;            // don't leave it uninitialized
+if (p != NULL) *p = 5;    // check before use
+
+7.) 
+
