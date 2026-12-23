@@ -1,0 +1,30 @@
+#include <stdint.h>
+
+#define RCC_BASE       0x40023800u
+#define RCC_AHB1ENR    (*(volatile uint32_t *)(RCC_BASE + 0x30u))
+
+#define GPIOB_BASE     0x40020400u
+#define GPIOB_MODER    (*(volatile uint32_t *)(GPIOB_BASE + 0x00u))
+#define GPIOB_ODR      (*(volatile uint32_t *)(GPIOB_BASE + 0x14u))
+
+#define GPIOC_BASE     0x40020800u
+#define GPIOC_MODER    (*(volatile uint32_t *)(GPIOC_BASE + 0x00u))
+#define GPIOC_IDR      (*(volatile uint32_t *)(GPIOC_BASE + 0x10u))
+
+int main(void) {
+    RCC_AHB1ENR |= (1u << 1) | (1u << 2);
+    (void)RCC_AHB1ENR;
+
+    GPIOB_MODER &= ~(3u << (0 * 2));
+    GPIOB_MODER |=  (1u << (0 * 2));
+
+    GPIOC_MODER &= ~(3u << (13 * 2));
+
+    while (1) {
+        if (GPIOC_IDR & (1u << 13)) {
+            GPIOB_ODR |= (1u << 0);
+        } else {
+            GPIOB_ODR &= ~(1u << 0);
+        }
+    }
+}
