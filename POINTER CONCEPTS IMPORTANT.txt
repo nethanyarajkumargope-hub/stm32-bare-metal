@@ -39,5 +39,3 @@ Sol:-
 int *p = NULL;            // don't leave it uninitialized
 if (p != NULL) *p = 5;    // check before use
 
-7.) 
-
